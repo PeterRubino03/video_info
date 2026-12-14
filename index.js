@@ -21,6 +21,12 @@ app.on('ready', function(){
 });
 ipcMain.on('video:submit', (event, path)=>{
     ffmpeg.ffprobe(path, (err, metadata)=>{
-        console.log("Video duration is: ", metadata.format.duration);
+        const duration = metadata.format.duration;
+        console.log("Video duration is: ", duration);
+        event.reply('video:durationAnalyzed', duration);
+
     });
 });
+ipcRenderer.on('video:durationAnalyzed', (event, duration)=>{
+        document.getElementById('results').textContent=`Video Duration: ${duration}`;
+    });
