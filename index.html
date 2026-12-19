@@ -33,7 +33,7 @@
         }
     })
 
-    ipcRenderer.on('video:durationAnalyzed', (event, duration) => {
-        document.getElementById("results").innerHTML = 'Peter Rubinos Video was ${duration} long';
+    ipcRenderer.on('video:metadata', (event, duration) => {
+        document.querySelector("#results").innerHTML = `Peter's Video was ${duration} seconds long`;
     })
 </script>

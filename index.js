@@ -23,7 +23,7 @@ ipcMain.on('video:submit', (event, path)=>{
     ffmpeg.ffprobe(path, (err, metadata)=>{
         const duration = metadata.format.duration;
         console.log("Video duration is: ", duration);
-        event.reply('video:durationAnalyzed', duration);
+        event.reply('video:metadata', duration);
 
     });
 });
